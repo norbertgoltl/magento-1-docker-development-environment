@@ -1,0 +1,71 @@
+# Docker Environment
+/backups/*
+!/backups/.gitkeep
+/var/*
+!/var/.gitkeep
+/volumes/*
+!/volumes/.gitkeep
+!/volumes/*_data/.gitkeep
+/secrets/*
+!/secrets/.gitkeep
+
+# IDE & Editors
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+.project
+.settings
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Magento
+/src/*
+!/src/.gitkeep
+
+
+# Log Files
+*.log
+error_log
+access_log
+
+# Cache Files
+.cache/
+
+# Environment Files
+.env
+.env.*
+!.env.example
+
+# Temporary Files
+*.tmp
+*.temp
+*.bak
+*~
+
+# OS Generated Files
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+desktop.ini
+
+# Keep These Files
+!.gitkeep
+!.gitattributes
+!.editorconfig
+!README.md
+!README.hu.md
+!CHANGELOG.md
+!LICENSE
+
+# Agantic Coding Files
+.claude
+CLAUDE.md
+.gemini
+GEMINI.md
+
+# Projects
+project-configs

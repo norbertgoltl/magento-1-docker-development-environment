@@ -1,0 +1,84 @@
+name: ${COMPOSE_PROJECT_NAME:-magento-local}
+
+services:
+  php-apache:
+    build:
+      context: ./.docker/php
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"
+    volumes:
+      - type: bind
+        source: ${SOURCE_PATH:-./src}
+        target: /var/www/html
+        read_only: false
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - default
+    deploy:
+      resources:
+        limits:
+          cpus: "1"
+          memory: 1G
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    restart: unless-stopped
+    profiles: ["web", "full"]
+
+  mysql:
+    image: mysql:8.0
+    ports:
+      - "3306:3306"
+    volumes:
+      - type: volume
+        source: mysql_data
+        target: /var/lib/mysql
+    command:
+      - "--character-set-server=utf8mb4"
+      - "--collation-server=utf8mb4_unicode_ci"
+      - "--default-authentication-plugin=mysql_native_password"
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-magento}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-magento}
+      MYSQL_USER: ${MYSQL_USER:-magento}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-magento}
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          memory: 2G
+        reservations:
+          memory: 1G
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "mysqladmin",
+          "ping",
+          "-h",
+          "localhost",
+          "-u",
+          "root",
+          "-p${MYSQL_ROOT_PASSWORD:-magento}",
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    restart: unless-stopped
+    profiles: ["db", "full"]
+
+networks:
+  default:
+    name: ${COMPOSE_PROJECT_NAME:-magento}_network
+
+volumes:
+  mysql_data:
+    name: ${COMPOSE_PROJECT_NAME:-magento}_mysql_data
+    driver: local
