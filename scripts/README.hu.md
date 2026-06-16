@@ -115,6 +115,12 @@ Adatbázis műveletek:
 Egyszeri beállítás és inicializáció:
 - **Admin user**: Magento admin felhasználói fiókok létrehozása
 
+```bash
+docker compose exec -T mysql mysql -u magento -pmagento magento < scripts/install/create-admin-user.sql
+```
+
+Alapértelmezett hitelesítő adatok: `admin` / `password1234`
+
 ### Utility Szkriptek
 Megosztott funkcionalitás:
 - **Common functions**: Centralizált segédfüggvények

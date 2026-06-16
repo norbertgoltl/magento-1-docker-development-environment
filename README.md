@@ -78,6 +78,18 @@ A professional Docker-based development environment for Magento 1 projects that 
 ./restore-db.sh backup_file.tar.gz
 ```
 
+### Create Admin User
+
+```bash
+docker compose exec -T mysql mysql -u magento -pmagento magento < scripts/install/create-admin-user.sql
+```
+
+This creates an admin user with the following credentials:
+- **Username**: `admin`
+- **Password**: `password1234`
+
+> **Note:** Replace `magento` with your actual database name and user from `.env` if using a project-specific configuration (e.g., `magento_iceklima`).
+
 ## Docker Architecture
 
 ### Services

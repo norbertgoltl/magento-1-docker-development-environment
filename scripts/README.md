@@ -115,6 +115,12 @@ Database operations:
 One-time setup and initialization:
 - **Admin user**: Create Magento admin user accounts
 
+```bash
+docker compose exec -T mysql mysql -u magento -pmagento magento < scripts/install/create-admin-user.sql
+```
+
+Default credentials: `admin` / `password1234`
+
 ### Utility Scripts
 Shared functionality:
 - **Common functions**: Centralized utility functions

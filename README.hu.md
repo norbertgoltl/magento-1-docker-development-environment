@@ -78,6 +78,18 @@ Egy professzionális Docker alapú fejlesztői környezet Magento 1 projektekhez
 ./restore-db.sh backup_file.tar.gz
 ```
 
+### Admin Felhasználó Létrehozása
+
+```bash
+docker compose exec -T mysql mysql -u magento -pmagento magento < scripts/install/create-admin-user.sql
+```
+
+Ez a parancs létrehoz egy admin felhasználót a következő hitelesítő adatokkal:
+- **Felhasználónév**: `admin`
+- **Jelszó**: `password1234`
+
+> **Megjegyzés:** Cserélje ki a `magento` adatbázisnevet és felhasználót a `.env` fájlban található projekt-specifikus értékekre (pl. `magento_iceklima`).
+
 ## Docker Architektúra
 
 ### Szolgáltatások

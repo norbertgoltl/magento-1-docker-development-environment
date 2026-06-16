@@ -1,7 +1,8 @@
-name: ${COMPOSE_PROJECT_NAME:-magento-local}
+name: magento-one-dev-hu
 
 services:
   php-apache:
+    container_name: m-one-dev-hu-php-apache
     build:
       context: ./.docker/php
       dockerfile: Dockerfile
@@ -32,6 +33,7 @@ services:
     profiles: ["web", "full"]
 
   mysql:
+    container_name: m-one-dev-hu-mysql
     image: mysql:8.0
     ports:
       - "3306:3306"
